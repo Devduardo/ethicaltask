@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filosofía Ética y Moral — Blog de Luis Lara</title>
+  <meta name="description" content="Definiciones y aspectos clave de Filosofía, Ética y Moral. Autor: Luis Lara, C.I. 30.308.891."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#11131aee;
+      --glow: #6ee7ff;
+      --accent: #6ee7ff;
+      --accent-2:#a78bfa;
+      --text:#e8edf2;
+      --muted:#a6b0bb;
+      --success:#34d399;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --radius:22px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--text); background:radial-gradient(1200px 500px at 10% -10%, #0ea5e980 0%, transparent 60%),
+      radial-gradient(1000px 600px at 110% 10%, #8b5cf680 0%, transparent 65%),
+      linear-gradient(180deg, #0b0c10 0%, #0b0c10 70%);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    }
+    /* Floating orbs background */
+    .orb{position:fixed; filter:blur(60px); opacity:.28; pointer-events:none; z-index:-1; mix-blend-mode:screen}
+    .orb.one{ width:360px; height:360px; background:#38bdf8; left:-100px; top:-80px; animation:float 16s ease-in-out infinite}
+    .orb.two{ width:420px; height:420px; background:#a78bfa; right:-120px; top:120px; animation:float 20s ease-in-out infinite reverse}
+    .orb.three{ width:300px; height:300px; background:#34d399; left:20%; bottom:-120px; animation:float 18s ease-in-out infinite}
+    @keyframes float {
+      0%,100%{ transform:translateY(0) translateX(0)}
+      50%{ transform:translateY(-30px) translateX(10px)}
+    }
+
+    header{
+      position:relative; padding:90px 24px 70px; text-align:center;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), transparent);
+      overflow:hidden;
+    }
+    .badge{display:inline-flex; align-items:center; gap:8px; color:#0b1220; background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      padding:6px 12px; border-radius:999px; font-weight:700; letter-spacing:.2px; box-shadow:var(--shadow);}
+    h1{font-family:"Playfair Display",serif; font-size:clamp(28px,5vw,56px); line-height:1.1; margin:18px auto 10px; max-width:1100px}
+    .subtitle{color:var(--muted); max-width:850px; margin:0 auto; font-size:clamp(15px,2.4vw,18px)}
+    nav{display:flex; gap:12px; justify-content:center; margin-top:26px; flex-wrap:wrap}
+    .btn{
+      --border:linear-gradient(120deg,var(--accent),var(--accent-2));
+      position:relative; overflow:hidden; isolation:isolate; border-radius:999px; padding:12px 18px; font-weight:700; color:var(--text);
+      background:linear-gradient(#0f1220,#0f1220) padding-box, var(--border) border-box; border:2px solid transparent; cursor:pointer;
+      transition:transform .2s ease, filter .2s ease; text-decoration:none; display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn:hover{ transform:translateY(-2px); filter:brightness(1.08)}
+    .btn .ping{ width:8px; height:8px; border-radius:999px; background:var(--success); box-shadow:0 0 0 8px rgba(52,211,153,.15)}
+
+    main{ max-width:1100px; margin:0 auto; padding:30px 18px 120px }
+    .grid{ display:grid; gap:22px; grid-template-columns:repeat(12,1fr)}
+    .card{ grid-column:span 12; background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); position:relative; overflow:hidden }
+    .card::before{ content:""; position:absolute; inset:-1px; background:conic-gradient(from 0deg, transparent 0 340deg, rgba(255,255,255,.18) 360deg);
+      mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite:exclude; padding:1px; border-radius:inherit; pointer-events:none }
+    .card h2{ font-family:"Playfair Display",serif; margin:0 0 6px; font-size:clamp(20px,4vw,32px)}
+    .lead{ color:var(--muted); margin:0 0 16px }
+    .pill{ display:inline-block; font-size:12px; letter-spacing:.3px; color:#0b1220; background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      padding:6px 10px; border-radius:999px; font-weight:800; margin-bottom:10px }
+    .list{ margin:10px 0 0 0; padding-left:18px }
+    .list li{ margin:8px 0 }
+
+    /* Responsive */
+    @media (min-width:740px){
+      .card{ grid-column:span 6 }
+      .card.wide{ grid-column:span 12 }
+    }
+
+    /* Scroll reveal */
+    .reveal{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease }
+    .reveal.in-view{ opacity:1; transform:none }
+
+    /* Comments */
+    .comments{ grid-column:span 12 }
+    .comment{
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); padding:14px 16px; border-radius:14px; margin:10px 0
+    }
+    .comment .meta{ color:var(--muted); font-size:12px; margin-bottom:6px }
+    .field{ display:flex; gap:12px; margin:10px 0; flex-wrap:wrap }
+    .field input,.field textarea{
+      flex:1; min-width:220px; background:#0e1220; color:var(--text); border:1px solid rgba(255,255,255,.12);
+      border-radius:12px; padding:12px 14px; outline:none
+    }
+    textarea{ resize:vertical; min-height:90px }
+
+    footer{ max-width:1100px; margin:40px auto 80px; padding:0 18px; color:var(--muted); text-align:center }
+    .id-grid{ display:grid; grid-template-columns:1fr; gap:10px; text-align:left }
+    @media (min-width:580px){ .id-grid{ grid-template-columns:repeat(3,1fr) } }
+    .id-item{ background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px 14px }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; color:#cbd5e1 }
+  </style>
+</head>
+<body>
+  <!-- background glow orbs -->
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <header>
+    <span class="badge"><span class="ping"></span> Blog académico</span>
+    <h1>Filosofía, Ética y Moral</h1>
+    <p class="subtitle">Una síntesis clara y moderna de tres conceptos fundamentales para comprender cómo pensamos, decidimos y actuamos en sociedad.</p>
+    <nav>
+      <a class="btn" href="#filosofia">Filosofía</a>
+      <a class="btn" href="#etica">Ética</a>
+      <a class="btn" href="#moral">Moral</a>
+      <a class="btn" href="#comentarios">Comentarios</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Identificación -->
+    <section class="card wide reveal" id="identificacion">
+      <span class="pill">Identificación del autor</span>
+      <div class="id-grid">
+        <div class="id-item"><strong>Estudiante  :</strong><br/>Luis Lara</div>
+        <div class="id-item"><strong>Cédula:</strong><br/><span class="mono">30.308.891</span></div>
+        <div class="id-item"><strong>Unidad curricular:</strong><br/>
+          <span id="unidad">Electiva IV </span>
+        </div>
+      </div>
+      <p class="lead" style="margin-top:10px">Enlace a este blog: <a href="#" onclick="navigator.clipboard.writeText(location.href); this.innerText='copiado al portapapeles'; return false;">copiar URL</a></p>
+    </section>
+
+    <section class="grid">
+      <!-- Filosofía -->
+      <article class="card reveal" id="filosofia">
+        <span class="pill">Concepto 1</span>
+        <h2>¿Qué es la <em>Filosofía</em>?</h2>
+        <p class="lead">Disciplina que busca comprender la realidad, el conocimiento y el sentido de la vida mediante la razón, el cuestionamiento y la argumentación.</p>
+        <ul class="list">
+          <li><strong>Asombro y duda metódica:</strong> todo puede ser interrogado para evitar dogmatismos.</li>
+          <li><strong>Ramas principales:</strong> metafísica (lo que existe), epistemología (cómo conocemos), lógica (cómo razonamos), ética (cómo debemos vivir) y estética (lo bello).</li>
+          <li><strong>Método crítico-argumentativo:</strong> claridad en conceptos, coherencia y evidencias.</li>
+          <li><strong>Aplicación:</strong> refuerza el pensamiento crítico en ciencia, política, educación y vida cotidiana.</li>
+        </ul>
+      </article>
+
+      <!-- Ética -->
+      <article class="card reveal" id="etica">
+        <span class="pill">Concepto 2</span>
+        <h2>¿Qué es la <em>Ética</em>?</h2>
+        <p class="lead">Rama de la filosofía que estudia la conducta humana desde la pregunta por lo que es <em>bueno</em>, <em>justo</em> y <em>debido</em>, ofreciendo criterios para la toma de decisiones responsables.</p>
+        <ul class="list">
+          <li><strong>Marco normativo racional:</strong> no impone por costumbre, sino que justifica con razones universales.</li>
+          <li><strong>Principios clave:</strong> respeto a la dignidad humana, autonomía, justicia, beneficencia y no maleficencia.</li>
+          <li><strong>Modelos éticos:</strong> del deber (deontología), de las consecuencias (utilitarismo) y de las virtudes (carácter).</li>
+          <li><strong>Aplicaciones prácticas:</strong> bioética, ética profesional, ética pública y tecnología responsable.</li>
+        </ul>
+      </article>
+
+      <!-- Moral -->
+      <article class="card reveal" id="moral">
+        <span class="pill">Concepto 3</span>
+        <h2>¿Qué es la <em>Moral</em>?</h2>
+        <p class="lead">Conjunto de normas, valores y hábitos que una comunidad considera correctos; guía cotidiana que adquirimos por educación, tradición y convivencia.</p>
+        <ul class="list">
+          <li><strong>Origen social y cultural:</strong> varía según época y contexto.</li>
+          <li><strong>Interiorización:</strong> forma nuestra conciencia y hábitos (virtudes y vicios).</li>
+          <li><strong>Diferencia con ética:</strong> la moral describe lo que la gente <em>hace y cree</em>; la ética evalúa si eso está <em>bien justificado</em>.</li>
+          <li><strong>Conflictos morales:</strong> se resuelven mejor con diálogo ético, empatía y análisis de consecuencias.</li>
+        </ul>
+      </article>
+
+      <!-- Relación -->
+      <article class="card reveal wide" id="relacion">
+        <span class="pill">Relación entre los tres conceptos</span>
+        <h2>Cómo se articulan</h2>
+        <p class="lead">La filosofía ofrece el marco crítico; la ética, los criterios de valoración; y la moral, las prácticas y normas de la vida diaria. Cuando una moral es injusta, la ética —apoyada por la filosofía— permite reformarla.</p>
+        <ul class="list">
+          <li><strong>Del pensamiento a la acción:</strong> reflexionar (filosofía) → justificar (ética) → obrar (moral).</li>
+          <li><strong>Ciudadanía responsable:</strong> decisiones informadas, respeto a derechos y búsqueda del bien común.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Comentarios -->
+    <section class="card reveal comments" id="comentarios">
+      <span class="pill">Comentarios</span>
+      <h2>Deja tu aporte</h2>
+
+      <form id="commentForm">
+        <div class="field">
+          <input id="name" placeholder="Tu nombre" required />
+          <input id="role" placeholder="Rol (compañero, docente, etc.)" />
+        </div>
+        <div class="field">
+          <textarea id="message" placeholder="Escribe tu comentario" required></textarea>
+        </div>
+        <button type="submit" class="btn">Publicar comentario</button>
+      </form>
+
+      <div id="commentList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> • Blog de <strong>Luis Lara</strong> • C.I. <span class="mono">30.308.891</span></p>
+    
+  </footer>
+
+  <script>
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); observer.unobserve(e.target); } });
+    },{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple localStorage comments
+    const KEY = 'blog_luislara_comments_v1';
+    const $list = document.getElementById('commentList');
+    const $form = document.getElementById('commentForm');
+
+    function load(){
+      const items = JSON.parse(localStorage.getItem(KEY)||'[]');
+      $list.innerHTML = '';
+      items.forEach(render);
+    }
+    function render({name, role, message, ts}){
+      const el = document.createElement('div');
+      el.className = 'comment reveal in-view';
+      const time = new Date(ts).toLocaleString();
+      el.innerHTML = `<div class="meta">${name||'Anónimo'}${role?` · ${role}`:''} — ${time}</div><div>${message.replace(/</g,'&lt;')}</div>`;
+      $list.prepend(el);
+    }
+    $form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const role = document.getElementById('role').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!message) return;
+      const item = {name, role, message, ts: Date.now()};
+      const items = JSON.parse(localStorage.getItem(KEY)||'[]');
+      items.push(item);
+      localStorage.setItem(KEY, JSON.stringify(items));
+      $form.reset();
+      render(item);
+    });
+    load();
+  </script>
+</body>
+</html>
